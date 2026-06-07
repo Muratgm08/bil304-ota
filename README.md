@@ -18,7 +18,7 @@ Sistemdeki bellek kısıtlamaları (RAM/ROM) göz önüne alınarak devasa firmw
 * **Header (Başlık) Uzunluğu:** 8 Bayt
 * **Toplam Paket Uzunluğu:** 56 Bayt
 
-Ağ üzerindeki paket kayıplarını yönetmek için **Stop-and-Wait (Dur ve Bekle)** ARQ protokolü temel alınmıştır. Gönderici, her bir bloğu gönderdikten sonra alıcıdan `ACK` (Kabul) mesajı gelene kadar bekler. Zaman aşımı durumunda paketi tekrar gönderir (Duplicate handling).
+Ağ üzerindeki paket kayıplarını yönetmek için **Stop-and-Wait (Dur ve Bekle)** ARQ protokolü temel alınmıştır. Gönderici, her bir bloğu gönderdikten sonra alıcıdan `ACK`  mesajı gelene kadar bekler. Zaman aşımı durumunda paketi tekrar gönderir (Duplicate handling).
 
 ## 🛡️ Alınan Güvenlik Önlemleri ve Doğrulama (Hash Alternatifi)
 
