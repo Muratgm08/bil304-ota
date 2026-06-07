@@ -39,17 +39,19 @@ if(magic != FIRMWARE_PACKET_MAGIC) {
 2. Yapısal Bütünlük ve Offset Kontrolü
 Gelen paketin datalen (veri uzunluğu) değerinin, beklenen Header + Payload uzunluğuna eşit olup olmadığı doğrulanır. Hatalı kesilmiş veya yolda bozulmuş paketler diske yazılmadan engellenir.
 
-C
+```C
 // Paket uzunluk doğrulaması
 if(datalen != FIRMWARE_PACKET_HEADER_LEN + payload_len) {
   LOG_INFO("Ignoring malformed chunk %u: datalen %u payload_len %u\n",
            chunk_no, datalen, payload_len);
   return;
 }
+```
+
 3. Sıralı Yazma ve Duplicate Tolere Etme
 Paketler UDP üzerinden geldiği için sırasız veya tekrar ederek (duplicate) gelebilir. Verinin diske (new_firmware.bin) yazılması aşamasında sayaçlara güvenmek yerine, doğrudan paketin içinden çıkan offset değeri kullanılarak dosya imleci (cfs_seek) doğru konuma oturtulur.
 
-C
+```C
 // CFS ile kalıcı belleğe güvenli yazma
 fd = cfs_open("new_firmware.bin", CFS_WRITE | CFS_APPEND);
 if(fd >= 0) {
@@ -57,3 +59,4 @@ if(fd >= 0) {
   cfs_write(fd, data + FIRMWARE_PACKET_HEADER_LEN, payload_len);
   cfs_close(fd);
 }
+```
